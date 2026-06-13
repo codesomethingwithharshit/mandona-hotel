@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order food online from Mandonas Hotel & Restaurant. Delicious meals delivered to your doorstep.">
+  <title>Order Online | Mandonas Hotel & Restaurant</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="assets/images/madonaimg.jpg">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="assets/images/madonaimg.jpg" alt="Mandonas" class="logo-img">
+      Mandonas<span>.</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html" class="active">Order Online</a>
+      <a href="cart.html">Cart <span class="cart-badge" style="display:none;">0</span></a>
+      <a href="booking.html">Book Room</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Order Online</span>
+    </div>
+    <div class="section-ornament" style="color:var(--accent-light);">&#10022;</div>
+    <h1>Order Online</h1>
+    <p>Choose from our menu and get your favourites delivered to your doorstep.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="order-layout">
+      <div>
+        <div class="menu-categories" id="orderCategories">
+          <button class="menu-cat-btn active" data-cat="all">All</button>
+          <button class="menu-cat-btn" data-cat="starters">Starters</button>
+          <button class="menu-cat-btn" data-cat="main">Main Course</button>
+          <button class="menu-cat-btn" data-cat="breads">Breads</button>
+          <button class="menu-cat-btn" data-cat="rice">Rice & Biryani</button>
+          <button class="menu-cat-btn" data-cat="desserts">Desserts</button>
+          <button class="menu-cat-btn" data-cat="beverages">Beverages</button>
+        </div>
+        <div class="menu-items" id="orderItems"></div>
+      </div>
+      <div class="order-sidebar">
+        <div class="order-cart" id="orderCart">
+          <h3><i class="fas fa-shopping-bag"></i> Your Order</h3>
+          <div id="cartItems">
+            <div class="cart-empty">
+              <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+              <p>Your cart is empty</p>
+              <p style="font-size:0.82rem;">Add items from the menu to get started.</p>
+            </div>
+          </div>
+          <div id="cartSummary" style="display:none;">
+            <div class="cart-total">
+              <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+              <div class="cart-total-row"><span>Delivery</span><span id="cartDelivery">₹50</span></div>
+              <div class="cart-total-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+            </div>
+            <div class="order-form">
+              <input type="text" id="customerName" placeholder="Your Name" required>
+              <input type="tel" id="customerPhone" placeholder="Phone Number" required>
+              <input type="text" id="customerAddress" placeholder="Delivery Address" required>
+              <textarea id="orderNotes" placeholder="Special instructions (optional)"></textarea>
+              <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="placeOrder()">
+                <i class="fas fa-check"></i> Place Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="assets/images/madonaimg.jpg" alt="Mandonas" class="logo-img">
+          Mandonas<span>.</span>
+        </a>
+        <p>Experience the perfect blend of exquisite dining and comfortable stay. At Mandonas, every guest is family.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/mandonashotel?igsh=MWwwc2E4Y2Vqb3Q3Ng==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.google.com/maps/place/MANDONAS+HOTEL+AND+RESTAURANT/@28.6197243,78.0456204,17z" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+          <a href="https://wa.me/917618666100" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:info@mandonas.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Our Menu</a></li>
+          <li><a href="order.html">Order Online</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="booking.html">Book a Room</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul class="footer-links">
+          <li><a>Breakfast: 7:00 - 10:30</a></li>
+          <li><a>Lunch: 12:00 - 15:00</a></li>
+          <li><a>Dinner: 19:00 - 23:00</a></li>
+          <li><a>Check-in: 12:00 PM</a></li>
+          <li><a>Check-out: 11:00 AM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li>
+            <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+            Mandonas Hotel & Restaurant<br>Siyana Road, Bulandshahr
+          </li>
+          <li>
+            <span class="icon"><i class="fas fa-phone"></i></span>
+            <a href="tel:+917618666100">+91 7618666100</a>
+          </li>
+          <li>
+            <span class="icon"><i class="fas fa-envelope"></i></span>
+            <a href="mailto:info@mandonas.com">info@mandonas.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Mandonas Hotel & Restaurant. All rights reserved.</p>
+      <p>Crafted with <i class="fas fa-heart" style="color: var(--accent);"></i> for unforgettable experiences</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/917618666100?text=Hello!%20I%27d%20like%20to%20order%20food%20from%20Mandonas" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/main.js"></script>
+<script src="js/cart-core.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

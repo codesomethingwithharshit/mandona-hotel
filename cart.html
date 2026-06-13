@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your cart - Mandonas Hotel & Restaurant. Review and place your food order.">
+  <title>Cart | Mandonas Hotel & Restaurant</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="assets/images/madonaimg.jpg">
+  <style>
+    .cart-page { max-width: 900px; margin: 0 auto; }
+    .cart-page-empty { text-align: center; padding: 80px 20px; }
+    .cart-page-empty .icon { font-size: 4rem; color: var(--accent); opacity: 0.3; margin-bottom: 20px; }
+    .cart-page-empty h2 { margin-bottom: 12px; }
+    .cart-page-empty p { color: var(--text-light); margin-bottom: 28px; }
+    .cart-page-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid rgba(201,168,76,0.06); transition: var(--transition); }
+    .cart-page-item:hover { box-shadow: var(--shadow-lg); }
+    .cart-page-item-left { flex: 1; }
+    .cart-page-item-info h4 { font-size: 1.05rem; font-family: var(--font-body); font-weight: 600; margin-bottom: 4px; }
+    .cart-page-item-price { font-family: var(--font-heading); color: var(--primary); font-weight: 600; font-size: 0.95rem; }
+    .cart-page-item-right { display: flex; align-items: center; gap: 20px; }
+    .cart-page-item-total { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; color: var(--dark); min-width: 70px; text-align: right; }
+    .cart-page-remove { width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(122,31,43,0.08); color: var(--primary); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+    .cart-page-remove:hover { background: var(--primary); color: var(--white); }
+    .cart-page-summary { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 36px; margin-top: 28px; border: 1px solid rgba(201,168,76,0.06); }
+    .cart-page-summary h3 { margin-bottom: 20px; }
+    .cart-page-summary-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 0.95rem; border-bottom: 1px solid var(--cream); }
+    .cart-page-summary-row.total { font-weight: 700; font-size: 1.2rem; color: var(--dark); border-bottom: none; border-top: 2px solid var(--cream-dark); padding-top: 16px; margin-top: 8px; }
+    .cart-page-form { margin-top: 24px; }
+    .cart-page-form input, .cart-page-form textarea { width: 100%; padding: 14px 18px; border: 2px solid var(--cream-dark); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.88rem; margin-bottom: 14px; transition: var(--transition); background: var(--cream); }
+    .cart-page-form input:focus, .cart-page-form textarea:focus { outline: none; border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 4px rgba(122,31,43,0.06); }
+    .cart-page-form textarea { resize: vertical; min-height: 80px; }
+    .cart-page-actions { display: flex; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+    @media (max-width: 768px) { .cart-page-item { flex-direction: column; align-items: flex-start; gap: 14px; } .cart-page-item-right { width: 100%; justify-content: space-between; } }
+  </style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="assets/images/madonaimg.jpg" alt="Mandonas" class="logo-img">
+      Mandonas<span>.</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Order Online</a>
+      <a href="cart.html" class="active">Cart <span class="cart-badge" style="display:none;">0</span></a>
+      <a href="booking.html">Book Room</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Cart</span>
+    </div>
+    <div class="section-ornament" style="color:var(--accent-light);">&#10022;</div>
+    <h1>Your Cart</h1>
+    <p>Review your items and place your order.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cart-page" id="cartPageContent">
+
+      <div id="cartEmpty" class="cart-page-empty">
+        <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+        <h2>Your Cart is Empty</h2>
+        <p>Looks like you haven't added anything yet. Browse our menu to find delicious meals!</p>
+        <a href="menu.html" class="btn btn-primary"><i class="fas fa-utensils"></i> View Menu</a>
+      </div>
+
+      <div id="cartFull" style="display:none;">
+        <div id="cartPageItems"></div>
+
+        <div class="cart-page-summary" id="cartSummary" style="display:none;">
+          <h3>Order Summary</h3>
+          <div class="cart-page-summary-row">
+            <span>Subtotal</span>
+            <span id="cartPageSubtotal">₹0</span>
+          </div>
+          <div class="cart-page-summary-row">
+            <span>Delivery Fee</span>
+            <span>₹50</span>
+          </div>
+          <div class="cart-page-summary-row total">
+            <span>Total</span>
+            <span id="cartPageTotal">₹0</span>
+          </div>
+
+          <div class="cart-page-form">
+            <div class="form-row">
+              <input type="text" id="cartName" placeholder="Your Name" required>
+              <input type="tel" id="cartPhone" placeholder="Phone Number" required>
+            </div>
+            <input type="text" id="cartAddress" placeholder="Delivery Address" required>
+            <textarea id="cartNotes" placeholder="Special instructions (optional)"></textarea>
+          </div>
+
+          <div class="cart-page-actions">
+            <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="placeOrderFromCart()">
+              <i class="fas fa-check"></i> Place Order
+            </button>
+            <a href="order.html" class="btn btn-outline-dark">
+              <i class="fas fa-plus"></i> Add More Items
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="assets/images/madonaimg.jpg" alt="Mandonas" class="logo-img">
+          Mandonas<span>.</span>
+        </a>
+        <p>Experience the perfect blend of exquisite dining and comfortable stay. At Mandonas, every guest is family.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/mandonashotel?igsh=MWwwc2E4Y2Vqb3Q3Ng==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.google.com/maps/place/MANDONAS+HOTEL+AND+RESTAURANT/@28.6197243,78.0456204,17z" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+          <a href="https://wa.me/917618666100" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:info@mandonas.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Our Menu</a></li>
+          <li><a href="order.html">Order Online</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="booking.html">Book a Room</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul class="footer-links">
+          <li><a>Breakfast: 7:00 - 10:30</a></li>
+          <li><a>Lunch: 12:00 - 15:00</a></li>
+          <li><a>Dinner: 19:00 - 23:00</a></li>
+          <li><a>Check-in: 12:00 PM</a></li>
+          <li><a>Check-out: 11:00 AM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li>
+            <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+            Mandonas Hotel & Restaurant<br>Siyana Road, Bulandshahr
+          </li>
+          <li>
+            <span class="icon"><i class="fas fa-phone"></i></span>
+            <a href="tel:+917618666100">+91 7618666100</a>
+          </li>
+          <li>
+            <span class="icon"><i class="fas fa-envelope"></i></span>
+            <a href="mailto:info@mandonas.com">info@mandonas.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Mandonas Hotel & Restaurant. All rights reserved.</p>
+      <p>Crafted with <i class="fas fa-heart" style="color: var(--accent);"></i> for unforgettable experiences</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/917618666100?text=Hello!%20I%27d%20like%20to%20order%20food%20from%20Mandonas" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/main.js"></script>
+<script src="js/cart-core.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/order.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
